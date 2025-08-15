@@ -1,0 +1,41 @@
+##Build docker image: 
+#docker build -t ubuntu-cron . --network=synbridge
+##Compose this docker file
+#docker-compose up -d
+#docker-compose up --build ubuntu
+
+
+version: '3.7'
+
+services:
+  ubuntu:
+    container_name: Dell-Control
+    image: ubuntu-cron
+    restart: always     
+    #build:
+    #  context: .
+      #dockerfile: ubuntu.dockerfile
+    init: true
+    env_file:
+      - .env
+    volumes:
+     - ./scripts:/scripts:rw      
+    networks:
+      mesh_net:
+        ipv4_address: 172.17.17.21
+      vlan20:
+        ipv4_address: 192.168.20.6
+      vlan1:
+        ipv4_address: 10.1.1.245
+
+
+networks:
+  mesh_net:
+    name: mesh_net
+    external: true
+  vlan20:
+    name: vlan20
+    external: true
+  vlan1:
+    name: vlan1
+    external: true

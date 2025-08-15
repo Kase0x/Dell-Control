@@ -1,0 +1,6 @@
+#${CRON_FANCONTROL} bash /scripts/ipmi_fan_control.sh ${IPADDR} ${TEMPHIGH} ${TEMPLOW} ${USERNAME} ${PASS}>/proc/1/fd/1 2>/proc/1/fd/2
+${CRON_SHUTDOWN} bash /scripts/shutdown.sh ${IPADDR} ${USERNAME} ${PASS}>/proc/1/fd/1 2>/proc/1/fd/2
+${CRON_STARTUP} bash /scripts/startup.sh ${IPADDR} ${USERNAME} ${PASS}>/proc/1/fd/1 2>/proc/1/fd/2
+${CRON_PCSHUTDOWN} bash /scripts/pcshutdown.sh ${PCIPADDR} ${PCUSERNAME} ${PCPASS}>/proc/1/fd/1 2>/proc/1/fd/2
+${CRON_PCSTARTUP} bash /scripts/pcstartup.sh ${PCIPADDR} ${PCUSERNAME} ${PCPASS}>/proc/1/fd/1 2>/proc/1/fd/2
+#
